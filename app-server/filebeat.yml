@@ -1,0 +1,19 @@
+filebeat.inputs:
+  - type: filestream
+    id: app-logs
+    paths:
+      - /var/log/app/*.log          # <-- the app log files on THIS server
+    parsers:
+      - ndjson:
+          target: ""
+          overwrite_keys: true
+          add_error_key: true
+
+# Send the logs to the Elasticsearch running on the ELK server (VM 1)
+output.elasticsearch:
+  hosts: ["http://<ELK-SERVER-IP>:9200"]
+  index: "app-logs-%{+yyyy.MM.dd}"
+
+setup.ilm.enabled: false
+setup.template.name: "app-logs"
+setup.template.pattern: "app-logs-*"
