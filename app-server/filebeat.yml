@@ -7,9 +7,18 @@ filebeat.inputs:
       - ndjson:
           target: ""
           overwrite_keys: true
+          add_error_key: true
+
+processors:
+  - rename:
+      fields:
+        - from: "service"
+          to: "service_name"
+      ignore_missing: true
+      fail_on_error: false
 
 output.elasticsearch:
-  hosts: ["http://${ELK_HOST}:9200"]
+  hosts: ["http://172.31.40.24:9200"]
   index: "app-logs-%{+yyyy.MM.dd}"
 
 setup.ilm.enabled: false
